@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Freelancer Dashboard | AI Freelance</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2 class="logo">AI Freelance</h2>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <a href="dashboard.html" class="active">Dashboard</a>
+
+        <a href="profile.html">My Profile</a>
+
+        <a href="skills.html">My Skills</a>
+
+        <a href="services.html">My Services</a>
+
+        <a href="projects.html">Find Projects</a>
+
+        <a href="my-proposals.html">My Proposals</a>
+
+        <a href="login.html">Logout</a>
+
+    </nav>
+
+    <main>
+
+        <h1>Freelancer Dashboard</h1>
+
+        <p id="welcomeMessage">
+
+            Welcome to your AI Freelancing Workspace
+
+        </p>
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h3>Available Projects</h3>
+
+                <h2 id="projectCount">--</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>My Proposals</h3>
+
+                <h2 id="proposalCount">--</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Accepted Proposals</h3>
+
+                <h2 id="acceptedCount">--</h2>
+
+            </div>
+
+        </div>
+
+        <section class="projects-section">
+
+            <h2>Available AI Projects</h2>
+
+            <div id="dashboardProjects" class="empty-state">
+
+                <h3>Loading projects...</h3>
+
+            </div>
+
+            <a href="projects.html" class="btn browse-btn">
+
+                Browse All Projects
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

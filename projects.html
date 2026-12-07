@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Projects | AI Freelance</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2 class="logo">AI Freelance</h2>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="profile.html">My Profile</a>
+
+        <a href="skills.html">My Skills</a>
+
+        <a href="services.html">My Services</a>
+
+        <a href="projects.html" class="active">Find Projects</a>
+
+        <a href="my-proposals.html">My Proposals</a>
+
+        <a href="login.html">Logout</a>
+
+    </nav>
+
+    <main>
+
+        <h1>Find AI Projects</h1>
+
+        <p>Discover AI projects that match your skills and expertise.</p>
+
+        <div class="profile-card">
+
+            <h2>Search Projects</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="searchProject">
+                        Search by Keyword
+                    </label>
+
+                    <input type="search"
+                           id="searchProject"
+                           placeholder="Search AI projects...">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="skillFilter">
+                        Filter by Skill
+                    </label>
+
+                    <select id="skillFilter">
+
+                        <option value="">All Skills</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="minBudget">
+                        Minimum Budget
+                    </label>
+
+                    <input type="number"
+                           id="minBudget"
+                           min="0"
+                           step="0.01"
+                           placeholder="0">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="maxBudget">
+                        Maximum Budget
+                    </label>
+
+                    <input type="number"
+                           id="maxBudget"
+                           min="0"
+                           step="0.01">
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    id="searchButton"
+                    class="btn">
+
+                Search Projects
+
+            </button>
+
+        </div>
+
+        <section class="projects-section">
+
+            <h2>Available AI Projects</h2>
+
+            <div id="projectsList" class="empty-state">
+
+                <h3>Loading projects...</h3>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/projects.js"></script>
+
+    <script>
+
+        document.querySelector(
+            'nav a[href="login.html"]'
+        ).addEventListener("click", async function (event) {
+
+            event.preventDefault();
+
+            if (!confirm("Are you sure you want to log out?")) {
+
+                return;
+
+            }
+
+            try {
+
+                const response = await fetch("/api/logout", {
+                    method: "POST"
+                });
+
+                const result = await response.json();
+
+                alert(result.message);
+
+                if (response.ok && result.success) {
+
+                    window.location.replace("login.html");
+
+                }
+
+            } catch (error) {
+
+                alert("Unable to log out.");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
