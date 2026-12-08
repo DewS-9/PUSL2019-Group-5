@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Proposals | AI Freelance</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2 class="logo">AI Freelance</h2>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="profile.html">My Profile</a>
+
+        <a href="skills.html">My Skills</a>
+
+        <a href="services.html">My Services</a>
+
+        <a href="projects.html">Find Projects</a>
+
+        <a href="my-proposals.html" class="active">My Proposals</a>
+
+        <a href="login.html">Logout</a>
+
+    </nav>
+
+    <main>
+
+        <h1>My Proposals</h1>
+
+        <p>View and track your submitted project proposals.</p>
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h3>Total Proposals</h3>
+
+                <h2 id="totalProposals">--</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Pending</h3>
+
+                <h2 id="pendingProposals">--</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Accepted</h3>
+
+                <h2 id="acceptedProposals">--</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Rejected</h3>
+
+                <h2 id="rejectedProposals">--</h2>
+
+            </div>
+
+        </div>
+
+        <div class="profile-card">
+
+            <h2>Filter Proposals</h2>
+
+            <div class="form-group">
+
+                <label for="statusFilter">
+                    Proposal Status
+                </label>
+
+                <select id="statusFilter">
+
+                    <option value="">
+                        All Proposals
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Accepted">
+                        Accepted
+                    </option>
+
+                    <option value="Rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <section class="projects-section">
+
+            <h2>Submitted Proposals</h2>
+
+            <div id="proposalsList" class="table-container">
+
+                <table class="data-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Project</th>
+
+                            <th>Bid Amount</th>
+
+                            <th>Delivery Days</th>
+
+                            <th>Submitted Date</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="proposalsTableBody">
+
+                        <tr>
+
+                            <td colspan="5" class="no-data">
+
+                                Loading your proposals...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <a href="projects.html" class="btn browse-btn">
+
+                Find Projects
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="js/my-proposals.js"></script>
+
+</body>
+
+</html>
