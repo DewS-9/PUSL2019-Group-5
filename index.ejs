@@ -1,0 +1,17 @@
+<%- include('../../partials/header', { pageTitle }) %>
+<section class="page-heading heading-with-action"><div><p class="eyebrow">PROJECT MANAGEMENT</p><h1>My projects</h1><p class="muted">Create projects, update open listings and review incoming proposals.</p></div><a class="button button-primary" href="/client/projects/new">＋ Post a project</a></section>
+<% if (!projects.length) { %>
+  <div class="empty-state card"><div class="empty-icon">▤</div><h3>No projects found</h3><p>Your projects will appear here after you publish one.</p><a class="button button-primary" href="/client/projects/new">Post your first project</a></div>
+<% } else { %>
+  <div class="table-card"><div class="table-wrap"><table><thead><tr><th>Project</th><th>Budget</th><th>Deadline</th><th>Proposals</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  <% projects.forEach(project => { %><tr>
+    <td><a class="table-title" href="/client/projects/<%= project.ProjectID %>"><%= project.Title %></a><span class="table-subtitle">Posted <%= new Date(project.PostedDate).toLocaleDateString() %></span></td>
+    <td><%= project.Budget == null ? 'Not specified' : Number(project.Budget).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></td>
+    <td><%= project.Deadline ? new Date(project.Deadline).toISOString().slice(0,10) : 'Not set' %></td>
+    <td><%= project.ProposalTotal || 0 %></td>
+    <td><span class="status status-<%= String(project.ProjectStatus).toLowerCase().replace(/\s+/g, '-') %>"><%= project.ProjectStatus %></span></td>
+    <td><div class="action-links"><a href="/client/projects/<%= project.ProjectID %>">View</a><% if (project.ProjectStatus === 'Open') { %><a href="/client/projects/<%= project.ProjectID %>/edit">Edit</a><% } %></div></td>
+  </tr><% }) %>
+  </tbody></table></div></div>
+<% } %>
+<%- include('../../partials/footer') %>

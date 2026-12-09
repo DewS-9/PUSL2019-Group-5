@@ -1,0 +1,22 @@
+<%- include('../../partials/header', { pageTitle }) %>
+<section class="page-heading heading-with-action">
+  <div><p class="eyebrow">SKILL-BASED FREELANCER MATCHING</p><h1>Freelancer matches</h1><p class="muted">Candidates matched against the AI skills required for <a class="text-link" href="/client/projects/<%= project.ProjectID %>"><%= project.Title %></a>.</p></div>
+  <a class="button button-secondary" href="/client/projects/<%= project.ProjectID %>">Back to project</a>
+</section>
+<% if (notice) { %><div class="alert alert-info"><%= notice %></div><% } %>
+<% if (!matches.length && !notice) { %>
+  <div class="empty-state card"><h3>No matching freelancers found</h3><p>No active freelancer profile currently matches the required skills for this project.</p></div>
+<% } else if (matches.length) { %>
+  <div class="table-card"><div class="table-wrap"><table>
+    <thead><tr><th>Freelancer</th><th>Role / location</th><th>Skill match</th><th>Mandatory skills</th><th>Average rating</th><th>Availability</th></tr></thead>
+    <tbody><% matches.forEach(person => { %><tr>
+      <td><strong><%= person.FreelancerName %></strong><span class="table-subtitle"><%= person.Email %></span></td>
+      <td><%= person.JobTitle || 'AI Freelancer' %><span class="table-subtitle"><%= person.Country || 'Location not specified' %></span></td>
+      <td><strong><%= Number(person.MatchPercent || 0).toFixed(1) %>%</strong><span class="table-subtitle"><%= person.MatchedSkills %> of <%= person.RequiredSkills %> skills</span></td>
+      <td><%= person.MatchedMandatorySkills %></td>
+      <td><%= person.AverageClientRating == null ? 'Not rated' : Number(person.AverageClientRating).toFixed(2) + ' / 5' %></td>
+      <td><%= person.Availability || 'Not specified' %></td>
+    </tr><% }) %></tbody>
+  </table></div></div>
+<% } %>
+<%- include('../../partials/footer') %>

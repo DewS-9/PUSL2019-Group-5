@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle || 'Client Portal' %> | AI Freelancing Platform</title>
+  <link rel="stylesheet" href="/css/client.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/client/dashboard"><span class="brand-mark">AI</span><span>Freelance<span class="brand-light">Hub</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="<%= currentPath === '/client/dashboard' ? 'active' : '' %>" href="/client/dashboard">Dashboard</a>
+      <a class="<%= currentPath.startsWith('/client/projects') ? 'active' : '' %>" href="/client/projects">My projects</a>
+      <a class="<%= currentPath === '/client/profile' ? 'active' : '' %>" href="/client/profile">My profile</a>
+      <a class="<%= currentPath.startsWith('/client/reports') ? 'active' : '' %>" href="/client/reports">Reports</a>
+    </nav>
+    <div class="header-tag">Client workspace</div>
+  </header>
+  <main class="page-shell">

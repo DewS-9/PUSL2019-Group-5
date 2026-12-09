@@ -1,0 +1,23 @@
+<%- include('../../partials/header', { pageTitle }) %>
+<section class="page-heading"><p class="eyebrow">FREELANCER RESPONSES</p><h1>Proposals</h1><p class="muted">For <a class="text-link" href="/client/projects/<%= project.ProjectID %>"><%= project.Title %></a></p></section>
+<% if (!proposals.length) { %>
+  <div class="empty-state card"><div class="empty-icon">✉</div><h3>No proposals yet</h3><p>Proposals submitted by freelancers for this project will appear here.</p></div>
+<% } else { %>
+  <div class="proposal-list">
+  <% proposals.forEach(proposal => { %>
+    <article class="proposal-card card">
+      <div class="proposal-top"><div><h2><%= proposal.FirstName %> <%= proposal.LastName %></h2><p class="muted"><%= proposal.JobTitle || 'AI Freelancer' %> · <%= proposal.Country || 'Location not specified' %></p></div><span class="status status-<%= String(proposal.ProposalStatus).toLowerCase() %>"><%= proposal.ProposalStatus %></span></div>
+      <div class="proposal-metrics"><div><small>Bid amount</small><strong><%= Number(proposal.BidAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></div><div><small>Estimated duration</small><strong><%= proposal.EstimatedDays == null ? 'Not specified' : `${proposal.EstimatedDays} days` %></strong></div><div><small>Submitted</small><strong><%= new Date(proposal.SubmittedDate).toLocaleDateString() %></strong></div></div>
+      <div class="cover-letter"><h3>Cover letter</h3><p class="preserve-lines"><%= proposal.CoverLetter || 'No cover letter provided.' %></p></div>
+      <div class="freelancer-meta"><span><%= proposal.Email %></span><% if (proposal.PortfolioURL) { %><a href="<%= proposal.PortfolioURL %>" target="_blank" rel="noopener noreferrer">Portfolio ↗</a><% } %></div>
+      <% if (proposal.ProposalStatus === 'Pending' && project.ProjectStatus === 'Open') { %>
+        <div class="proposal-actions">
+          <form method="POST" action="/client/proposals/<%= proposal.ProposalID %>/decision" onsubmit="return confirm('Accept this proposal and assign the project to this freelancer? Other pending proposals for the project will be rejected.');"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="decision" value="accept"><button class="button button-primary" type="submit">Accept proposal</button></form>
+          <form method="POST" action="/client/proposals/<%= proposal.ProposalID %>/decision" onsubmit="return confirm('Reject this proposal?');"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="decision" value="reject"><button class="button button-danger-outline" type="submit">Reject</button></form>
+        </div>
+      <% } %>
+    </article>
+  <% }) %>
+  </div>
+<% } %>
+<%- include('../../partials/footer') %>

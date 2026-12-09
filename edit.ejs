@@ -1,0 +1,4 @@
+<%- include('../../partials/header', { pageTitle }) %>
+<section class="page-heading"><p class="eyebrow">PROJECT MANAGEMENT</p><h1>Edit project</h1><p class="muted">Only open projects can be edited.</p></section>
+<%- include('_form', { formAction: `/client/projects/${project.ProjectID}/edit`, submitLabel: 'Save changes', form: {}, asSubmittedSkillIds: [], skills, error, project, requirements, selectedSkillIds }) %>
+<%- include('../../partials/footer') %>

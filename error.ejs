@@ -1,0 +1,8 @@
+<%- include('partials/header', { pageTitle }) %>
+<section class="error-panel card">
+  <div class="error-code"><%= statusCode || 500 %></div>
+  <h1><%= pageTitle || 'Something went wrong' %></h1>
+  <p><%= message || 'Please try again.' %></p>
+  <a class="button button-primary" href="/client/dashboard">Return to dashboard</a>
+</section>
+<%- include('partials/footer') %>

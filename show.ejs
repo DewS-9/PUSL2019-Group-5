@@ -1,0 +1,23 @@
+<%- include('../../partials/header', { pageTitle }) %>
+<% if (created) { %><div class="alert alert-success">Your project has been published successfully.</div><% } %>
+<section class="page-heading heading-with-action"><div><p class="eyebrow">PROJECT #<%= project.ProjectID %></p><h1><%= project.Title %></h1><p class="muted">Posted <%= new Date(project.PostedDate).toLocaleString() %></p></div><span class="status status-<%= String(project.ProjectStatus).toLowerCase().replace(/\s+/g, '-') %>"><%= project.ProjectStatus %></span></section>
+<div class="detail-layout">
+  <section class="detail-main">
+    <article class="card content-card"><h2>Project description</h2><p class="preserve-lines"><%= project.Description || 'No description provided.' %></p></article>
+    <article class="card content-card"><h2>Specific requirements</h2>
+      <% if (!requirements.length) { %><p class="muted">No additional requirements added.</p><% } else { %><div class="requirement-display"><% requirements.forEach(item => { %><div class="requirement-item"><div><strong><%= item.RequirementTitle %></strong><% if (item.Description) { %><p><%= item.Description %></p><% } %></div><% if (item.Priority) { %><span class="priority priority-<%= item.Priority.toLowerCase() %>"><%= item.Priority %></span><% } %></div><% }) %></div><% } %>
+    </article>
+    <article class="card content-card"><h2>Required AI skills</h2>
+      <% if (!skills.length) { %><p class="muted">No specific skills selected.</p><% } else { %><div class="tag-list"><% skills.forEach(skill => { %><span class="skill-tag"><%= skill.SkillName %><small><%= skill.CategoryName %></small></span><% }) %></div><% } %>
+    </article>
+  </section>
+  <aside class="detail-sidebar">
+    <article class="card summary-card"><h2>Project summary</h2><div class="summary-row"><span>Budget</span><strong><%= project.Budget == null ? 'Not specified' : Number(project.Budget).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong></div><div class="summary-row"><span>Deadline</span><strong><%= project.Deadline ? new Date(project.Deadline).toISOString().slice(0,10) : 'Not set' %></strong></div><div class="summary-row"><span>Proposals</span><strong><%= proposalStats.ProposalTotal || 0 %></strong></div><div class="summary-row"><span>Pending</span><strong><%= proposalStats.PendingTotal || 0 %></strong></div>
+      <a class="button button-primary button-full" href="/client/projects/<%= project.ProjectID %>/proposals">Review proposals</a>
+      <a class="button button-secondary button-full" href="/client/projects/<%= project.ProjectID %>/matches">Find skill-matched freelancers</a>
+      <% if (project.ProjectStatus === 'Open') { %><a class="button button-secondary button-full" href="/client/projects/<%= project.ProjectID %>/edit">Edit project</a><form method="POST" action="/client/projects/<%= project.ProjectID %>/cancel" onsubmit="return confirm('Cancel this project?');"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="button button-danger button-full" type="submit">Cancel project</button></form><% } %>
+      <a class="text-link" href="/client/projects">← Back to projects</a>
+    </article>
+  </aside>
+</div>
+<%- include('../../partials/footer') %>

@@ -1,0 +1,49 @@
+<form class="form-card" method="POST" action="<%= formAction %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <div class="form-section"><h2>Project information</h2><div class="form-grid">
+    <label class="span-2">Project title *<input type="text" name="title" maxlength="200" required value="<%= form.title ?? project?.Title ?? '' %>" placeholder="e.g. Develop a customer support chatbot"></label>
+    <label class="span-2">Project description<textarea name="description" rows="5" maxlength="10000" placeholder="Describe the project, objectives and expected deliverables"><%= form.description ?? project?.Description ?? '' %></textarea></label>
+    <label>Budget (optional)<input type="number" name="budget" min="0" step="0.01" value="<%= form.budget ?? project?.Budget ?? '' %>" placeholder="e.g. 150000.00"></label>
+    <label>Deadline (optional)<input type="date" name="deadline" value="<%= form.deadline ?? (project?.Deadline ? new Date(project.Deadline).toISOString().slice(0,10) : '') %>"></label>
+  </div></div>
+
+  <div class="form-section"><div class="section-heading compact"><div><h2>Required AI skills</h2><p class="muted small">Choose the skills a freelancer should have.</p></div></div>
+    <% if (!skills.length) { %><p class="notice">No AI skills have been added yet. Ask the administrator to populate dbo.AI_Skill.</p><% } else { %>
+      <div class="skill-grid">
+        <% skills.forEach(skill => { const selected = (selectedSkillIds || []).map(Number).includes(Number(skill.SkillID)) || asSubmittedSkillIds?.includes?.(String(skill.SkillID)); %>
+          <label class="skill-option"><input type="checkbox" name="skillIds" value="<%= skill.SkillID %>" <%= selected ? 'checked' : '' %>><span><strong><%= skill.SkillName %></strong><small><%= skill.CategoryName %></small></span></label>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="form-section"><div class="section-heading compact"><div><h2>Project requirements</h2><p class="muted small">Add specific deliverables or expectations. These are optional.</p></div><button class="button button-secondary button-small" type="button" id="add-requirement">＋ Add requirement</button></div>
+    <div id="requirements-list" class="requirements-list">
+      <% (requirements?.length ? requirements : [{}]).forEach((requirement, index) => { %>
+        <div class="requirement-row">
+          <label>Requirement title<input type="text" name="requirementTitle" maxlength="200" value="<%= requirement.RequirementTitle || requirement.title || '' %>" placeholder="e.g. Deliver a trained model"></label>
+          <label>Priority<select name="requirementPriority"><option value="">Not specified</option><% ['Low','Medium','High'].forEach(level => { %><option value="<%= level %>" <%= (requirement.Priority || requirement.priority) === level ? 'selected' : '' %>><%= level %></option><% }) %></select></label>
+          <label class="span-2">Details<input type="text" name="requirementDescription" maxlength="1000" value="<%= requirement.Description || requirement.description || '' %>" placeholder="Optional description"></label>
+          <% if (index > 0) { %><button class="remove-requirement" type="button" aria-label="Remove requirement">Remove</button><% } %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="form-actions"><a class="button button-ghost" href="/client/projects">Cancel</a><button class="button button-primary" type="submit"><%= submitLabel %></button></div>
+</form>
+<script>
+  document.getElementById('add-requirement')?.addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'requirement-row';
+    row.innerHTML = `
+      <label>Requirement title<input type="text" name="requirementTitle" maxlength="200" placeholder="e.g. Deliver a trained model"></label>
+      <label>Priority<select name="requirementPriority"><option value="">Not specified</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+      <label class="span-2">Details<input type="text" name="requirementDescription" maxlength="1000" placeholder="Optional description"></label>
+      <button class="remove-requirement" type="button">Remove</button>`;
+    document.getElementById('requirements-list').appendChild(row);
+  });
+  document.getElementById('requirements-list')?.addEventListener('click', event => {
+    if (event.target.classList.contains('remove-requirement')) event.target.closest('.requirement-row')?.remove();
+  });
+</script>

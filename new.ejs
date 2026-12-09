@@ -1,0 +1,4 @@
+<%- include('../../partials/header', { pageTitle }) %>
+<section class="page-heading"><p class="eyebrow">NEW LISTING</p><h1>Post an AI project</h1><p class="muted">Describe the work clearly so suitable freelancers can submit relevant proposals.</p></section>
+<%- include('_form', { formAction: '/client/projects', submitLabel: 'Publish project', project: null, requirements: [], selectedSkillIds: [], form: form || {}, asSubmittedSkillIds: (form && form.skillIds) ? (Array.isArray(form.skillIds) ? form.skillIds : [form.skillIds]) : [], skills, error }) %>
+<%- include('../../partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('../partials/header', { pageTitle }) %>
+<section class="page-heading"><p class="eyebrow">ACCOUNT DETAILS</p><h1>Client profile</h1><p class="muted">Keep your contact and organisation information up to date.</p></section>
+<% if (success) { %><div class="alert alert-success"><%= success %></div><% } %>
+<% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+<form class="form-card" method="POST" action="/client/profile">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="form-section"><h2>Contact information</h2><div class="form-grid">
+    <label>Email address<input type="email" name="email" maxlength="254" required value="<%= client.Email || '' %>"></label>
+    <label>Phone number<input type="text" name="phone" maxlength="30" value="<%= client.Phone || '' %>"></label>
+    <label class="span-2">Address<input type="text" name="addressLine" maxlength="250" value="<%= client.AddressLine || '' %>"></label>
+    <label>City<input type="text" name="city" maxlength="100" value="<%= client.City || '' %>"></label>
+    <label>Country<input type="text" name="country" maxlength="100" value="<%= client.Country || '' %>"></label>
+  </div></div>
+  <% if (client.ClientType === 'Organization') { %>
+    <div class="form-section"><h2>Organisation information</h2><div class="form-grid">
+      <label>Contact person<input type="text" name="contactPerson" maxlength="150" value="<%= client.ContactPerson || '' %>"></label>
+      <label>Industry<input type="text" name="industry" maxlength="120" value="<%= client.Industry || '' %>"></label>
+      <label class="span-2">Registration number<input type="text" name="registrationNo" maxlength="100" value="<%= client.RegistrationNo || '' %>"></label>
+    </div></div>
+  <% } else { %>
+    <div class="form-section"><h2>Personal information</h2><div class="form-grid">
+      <label>Occupation<input type="text" name="occupation" maxlength="120" value="<%= client.Occupation || '' %>"></label>
+    </div></div>
+  <% } %>
+  <div class="form-actions"><span class="muted small">Account type: <strong><%= client.ClientType %></strong></span><button class="button button-primary" type="submit">Save profile</button></div>
+</form>
+<%- include('../partials/footer') %>

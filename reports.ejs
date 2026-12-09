@@ -1,0 +1,86 @@
+<%- include('../partials/header', { pageTitle }) %>
+<section class="page-heading heading-with-action">
+  <div>
+    <p class="eyebrow">CLIENT REPORTING</p>
+    <h1>Project and payment reports</h1>
+    <p class="muted">A summary of your project activity, proposals and completed payments.</p>
+  </div>
+  <a class="button button-secondary" href="/client/dashboard">Back to dashboard</a>
+</section>
+
+<% if (summary) { %>
+<section class="stats-grid">
+  <article class="stat-card"><span class="stat-label">Total projects</span><strong><%= summary.TotalProjects || 0 %></strong><span class="stat-note">All projects posted</span></article>
+  <article class="stat-card"><span class="stat-label">Open projects</span><strong><%= summary.OpenProjects || 0 %></strong><span class="stat-note">Accepting proposals</span></article>
+  <article class="stat-card"><span class="stat-label">Active projects</span><strong><%= summary.ActiveProjects || 0 %></strong><span class="stat-note">Assigned or in progress</span></article>
+  <article class="stat-card"><span class="stat-label">Completed projects</span><strong><%= summary.CompletedProjects || 0 %></strong><span class="stat-note">Marked completed</span></article>
+  <article class="stat-card"><span class="stat-label">Total budget</span><strong><%= Number(summary.TotalBudget || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></strong><span class="stat-note">Combined project budgets</span></article>
+  <article class="stat-card"><span class="stat-label">Total paid</span><strong><%= Number(summary.TotalPaid || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></strong><span class="stat-note">Completed payments only</span></article>
+</section>
+<% } else { %>
+<div class="alert alert-info">No client summary row was found for this account. Check that the session ClientID maps to dbo.Client.ClientID.</div>
+<% } %>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">FILTERS</p><h2>Project report</h2></div></div>
+  <form class="card form-card report-filter" method="GET" action="/client/reports">
+    <label>Status
+      <select name="status">
+        <option value="">All statuses</option>
+        <% ['Open','Assigned','In Progress','Completed','Cancelled'].forEach(value => { %>
+          <option value="<%= value %>" <%= status === value ? 'selected' : '' %>><%= value %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Posted from<input type="date" name="fromDate" value="<%= fromDate %>"></label>
+    <label>Posted to<input type="date" name="toDate" value="<%= toDate %>"></label>
+    <div class="form-actions"><button class="button button-primary" type="submit">Apply filters</button><a class="button button-secondary" href="/client/reports">Clear</a></div>
+  </form>
+  <% if (!projects.length) { %>
+    <div class="empty-state card"><h3>No projects match these filters</h3><p>Try changing the status or date range.</p></div>
+  <% } else { %>
+    <div class="table-card"><div class="table-wrap"><table>
+      <thead><tr><th>Project</th><th>Status</th><th>Proposals</th><th>Assigned freelancer</th><th>Agreed amount</th><th>Paid</th><th>Outstanding</th></tr></thead>
+      <tbody><% projects.forEach(project => { %><tr>
+        <td><a class="table-title" href="/client/projects/<%= project.ProjectID %>"><%= project.Title %></a><span class="table-subtitle">#<%= project.ProjectID %></span></td>
+        <td><span class="status"><%= project.ProjectStatus %></span></td>
+        <td><%= project.TotalProposals || 0 %><span class="table-subtitle"><%= project.PendingProposals || 0 %> pending</span></td>
+        <td><%= project.AssignedFreelancer || 'Not assigned' %></td>
+        <td><%= project.AgreedAmount == null ? '—' : Number(project.AgreedAmount).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+        <td><%= Number(project.CompletedPayments || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+        <td><%= project.OutstandingAmount == null ? '—' : Number(project.OutstandingAmount).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+      </tr><% }) %></tbody>
+    </table></div></div>
+  <% } %>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">PAYMENT DETAILS</p><h2>Assigned project payments</h2></div></div>
+  <% if (!payments.length) { %>
+    <div class="empty-state card"><h3>No assigned projects with payment records</h3><p>Payment summaries will appear here after a proposal is accepted and an assignment is created.</p></div>
+  <% } else { %>
+    <div class="table-card"><div class="table-wrap"><table>
+      <thead><tr><th>Project</th><th>Freelancer</th><th>Agreed amount</th><th>Completed</th><th>Pending</th><th>Platform fees</th><th>Outstanding</th><th>Progress</th></tr></thead>
+      <tbody><% payments.forEach(payment => { %><tr>
+        <td><a class="table-title" href="/client/projects/<%= payment.ProjectID %>"><%= payment.ProjectTitle %></a><span class="table-subtitle">Assignment #<%= payment.AssignmentID %></span></td>
+        <td><%= payment.FreelancerName %></td>
+        <td><%= Number(payment.AgreedAmount || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+        <td><%= Number(payment.CompletedPayments || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+        <td><%= Number(payment.PendingPayments || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+        <td><%= Number(payment.PlatformFees || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+        <td><%= Number(payment.OutstandingAmount || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td>
+        <td><span class="status"><%= payment.PaymentProgress %></span></td>
+      </tr><% }) %></tbody>
+    </table></div></div>
+  <% } %>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">STATUS BREAKDOWN</p><h2>Projects grouped by status</h2></div></div>
+  <% if (!statusSummary.length) { %><p class="muted">No status summary is available for this filter.</p><% } else { %>
+    <div class="table-card"><div class="table-wrap"><table><thead><tr><th>Status</th><th>Project count</th><th>Total budget</th></tr></thead><tbody>
+      <% statusSummary.forEach(row => { %><tr><td><%= row.ProjectStatus %></td><td><%= row.ProjectCount %></td><td><%= Number(row.TotalBudget || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }) %></td></tr><% }) %>
+    </tbody></table></div></div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

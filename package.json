@@ -1,24 +1,21 @@
 {
-  "name": "ai-freelancing-platform",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "ai-freelancing-platform-member3-client-module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Member 3 client/project module integrated with Member 5 SQL Server reporting views and stored procedures",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check routes/client.routes.js && node --check controllers/client.controller.js && node --check db/pool.js && node --check middleware/auth.js && node --check middleware/csrf.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "express-session": "^1.19.0",
-    "msnodesqlv8": "^6.3.0",
-    "mssql": "^12.8.4"
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "mssql": "^11.0.1"
   },
-  "allowScripts": {
-    "msnodesqlv8@6.3.0": true
-  }
+  "devDependencies": {}
 }
